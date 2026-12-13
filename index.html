@@ -325,16 +325,14 @@ const COURSES = [
    (READY5 / READY10) are configured in Teachable, not here -- this file only
    references them.
 
-   The page deliberately does NOT print the coupon's actual expiry date --
-   André wants the flexibility to move it without editing this file. The
-   "won't last forever" line below is still an honest claim ONLY as long as
-   a real expiry genuinely exists on both coupons in Teachable at all times.
-   If you ever make these coupons permanent/dateless, this copy must change
-   too -- an urgency claim with no real deadline behind it is exactly the
-   kind of "fake urgency" claim the UK CMA actively enforces against under
-   the Consumer Protection from Unfair Trading Regulations 2008. */
+   READY5 / READY10 have no closing date (André, 9 Dec 2026), so the page
+   makes no deadline or urgency claim about them. The only date shown is the
+   real BUNDLE2026 end (Monday 11 January 2027, 23:59 UK, set in Teachable).
+   After that date this wording must change to the plain £56 price. Never add
+   an urgency claim without a real deadline behind it (UK CMA, Consumer
+   Protection from Unfair Trading Regulations 2008). */
 const CHECKOUT_BASE_URL = 'https://www.steps2successedu.com/purchase';
-const BUNDLE_PRODUCT_ID = '6665883';
+const BUNDLE_PRODUCT_ID = '6965790';
 
 function checkoutUrl(productId, couponCode){
   if (!couponCode) return `${CHECKOUT_BASE_URL}?product_id=${productId}`;
@@ -649,12 +647,12 @@ function resultsHTML(){
           </div>
           <div class="cta-opt featured">
             <span class="cta-opt-h">Full bundle</span>
-            <span class="cta-opt-code">READY10</span>
-            <span class="cta-opt-d">10% off all 4 courses</span>
+            <span class="cta-opt-code">BUNDLE2026</span>
+            <span class="cta-opt-d">All 4 courses for &pound;44 until Monday 11 January 2027, then &pound;56</span>
             <button class="btn btn-primary" id="btn-cta-bundle">Get the full bundle</button>
           </div>
         </div>
-        <div class="expiry">${worst.free ? "The READY10 code won't last forever, so get in soon." : "These codes won't last forever, so get in soon."}</div>
+        <div class="expiry">The bundle is £44 with code BUNDLE2026 until Monday 11 January 2027. From 12 January the price is £56.</div>
       </div>
 
       <div class="restart"><button id="btn-restart">Start again</button></div>
@@ -705,7 +703,7 @@ function attachHandlers(){
       window.location.href = worst.free ? checkoutUrl(worst.productId) : checkoutUrl(worst.productId, 'READY5');
     });
     document.getElementById('btn-cta-bundle').addEventListener('click', () => {
-      window.location.href = checkoutUrl(BUNDLE_PRODUCT_ID, 'READY10');
+      window.location.href = checkoutUrl(BUNDLE_PRODUCT_ID, 'BUNDLE2026');
     });
   }
 }
