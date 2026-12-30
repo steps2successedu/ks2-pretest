@@ -1,15 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="theme-color" content="#0D0080" />
-<title>KS2 Readiness Check | Steps 2 Success</title>
-<meta name="description" content="A free 10–15 minute check across Addition & Subtraction, Multiplication & Division, Fractions, and Decimals & Percentages, spanning Year 3 to Year 6 content." />
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'unsafe-inline'; connect-src https://zjqykodcpvzxesvdamcc.supabase.co; img-src 'self' data:; form-action 'none'">
+<meta name="description" content="Two free ways to see how your child is getting on with SATs arithmetic: a short survey for parents and carers, and a 12-question Readiness Check.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<title>Free SATs arithmetic survey and Readiness Check | Steps 2 Success</title>
 <style>
   :root{
     --royal-deep:#0D0080; --royal:#1800AB; --blue-mid:#3D2FC4; --blue-tint:#EEECFF;
@@ -260,458 +256,543 @@
 
   .fade-in{ animation:fadeIn .38s var(--ease) both; }
   @keyframes fadeIn{ from{ opacity:0; transform:translateY(6px); } to{ opacity:1; transform:none; } }
-</style>
-</head>
-<body>
 
-<div class="stage" id="stage"></div>
+  .stage{padding:26px 20px 50px} .top{margin-bottom:20px}
+  :focus-visible{outline:3px solid var(--royal);outline-offset:2px} [tabindex="-1"]:focus{outline:none}
+  input[type="text"],input[type="email"],select{font-size:16px}
+  .homehead{text-align:center;max-width:620px;margin-bottom:22px} .homehead h1{font-size:clamp(1.6rem,4.2vw,2.2rem)} .homehead p{color:var(--ink-soft)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:20px;width:100%;max-width:900px}
+  .opt{background:#fff;border:1px solid var(--line-strong);border-top:6px solid var(--cyan-mid);border-radius:18px;padding:24px;box-shadow:var(--sh-md);display:flex;flex-direction:column}
+  .opt.b{border-top-color:var(--gold)} .opt h2{font-family:'Fraunces',Georgia,serif;font-size:1.45rem;color:var(--royal-deep);margin-bottom:6px} .opt p{margin-bottom:14px} .opt .sm{font-size:.88rem;color:var(--ink-soft);margin-top:auto}
+  .best{align-self:flex-start;font-size:.82rem;font-weight:700;color:var(--royal-deep);background:var(--cyan-tint);border-radius:9px;padding:5px 11px;margin-bottom:12px} .b .best{background:var(--gold);color:#2b2100} .opt.b{background:var(--gold-tint)} .extra{border:1px dashed var(--line-strong);border-radius:13px;padding:18px;margin-top:18px} .extra h2{font-family:'Fraunces',Georgia,serif;font-size:1.25rem;color:var(--royal-deep);margin-bottom:8px} .extra .best{display:inline-block} .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  button.btn{min-height:50px} .btn-ghost{width:100%} .nav-row .btn-ghost{width:auto} button.sm{min-height:42px;padding:8px 14px;font-size:.88rem;width:auto}
+  .stack{display:flex;flex-direction:column;gap:12px;margin-top:6px} .center{text-align:center} p.center{margin-top:16px}
+  .para{color:var(--ink-soft);margin-bottom:18px} .para.center{margin-top:0}
+  .textlink{background:none;border:0;font:inherit;color:var(--royal);text-decoration:underline;cursor:pointer;padding:4px 0;text-align:left}
+  .picks{display:grid;gap:10px;margin:14px 0} .pick{font:inherit;text-align:left;background:#fff;border:2px solid var(--line-strong);border-radius:11px;padding:13px 16px;min-height:50px;cursor:pointer;color:var(--ink)} .pick[aria-pressed="true"]{border-color:var(--royal);background:var(--blue-tint);font-weight:700}
+  .reply p{background:var(--cyan-tint);border-radius:11px;padding:13px 16px;margin-bottom:14px}
+  .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;font-size:.86em;margin:0 2px} .fr span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px 1px} .fr span:last-child{padding:1px 3px 0}
+  .qhead{display:flex;justify-content:space-between;align-items:center} .clock{font-weight:700;font-size:1.2rem;color:var(--royal-deep);font-variant-numeric:tabular-nums}
+  .tbar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0 0} .tbar span{display:block;height:100%;background:var(--cyan-mid)}
+  .bigq{font-size:1.55rem;font-weight:700;text-align:center;margin:28px 0 22px;font-variant-numeric:tabular-nums}
+  .single input{text-align:center;font-size:1.3rem;margin-bottom:20px} .mixed{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:20px} .mixed input{width:84px;text-align:center;font-size:1.2rem} .mfrac{display:grid;gap:6px} .mfrac i{height:2px;background:var(--ink)}
+  input:disabled{background:var(--page);color:var(--ink)} .up{text-align:center;font-weight:700;color:var(--royal-deep);margin-bottom:16px}
+  .guide{font-size:.9rem;color:var(--ink-soft);margin:18px 0}
+  .contact{margin:18px 0 14px} .contact h3{margin-bottom:8px} .contact p{font-size:.92rem;color:var(--ink-soft);margin-bottom:12px}
+  label.tickbox{display:flex;gap:12px;background:#fff;border:1px solid var(--line-strong);border-radius:11px;padding:14px;text-transform:none;letter-spacing:0;font-weight:400;font-size:.94rem;color:var(--ink);cursor:pointer;margin:0} .card .tickbox input{flex:0 0 24px;width:24px;height:24px;margin:0;accent-color:var(--royal)}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)} h1.body{font-size:1.4rem} .qhead h2{margin:0} .boxline{font-size:.94rem!important;color:var(--ink)!important;margin-top:10px} .card>.small{margin-top:12px} h1.score{font-size:2rem;margin:6px 0 14px} .timers{display:grid;grid-template-columns:1fr 1fr;gap:16px} .timers section{border:1px solid var(--line-strong);border-radius:13px;padding:18px;display:flex;flex-direction:column} .timers h3{color:var(--royal-deep);margin-bottom:6px} .timers p{font-size:.94rem;color:var(--ink-soft);margin-bottom:14px;flex:1} ul.dots{margin:0 0 18px 22px;color:var(--ink-soft)} .dots li{margin-bottom:5px} .tight{margin-bottom:6px} .wrapany{overflow-wrap:anywhere} .contact h3{font-family:'Fraunces',Georgia,serif;color:var(--royal-deep);font-size:1.15rem} .mailhead{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:18px;overflow-wrap:anywhere}
+  .qhead+.qlist,.tbar+.qlist{margin-top:16px}
+  [hidden]{display:none!important}
+  .small{font-size:.84rem;color:var(--ink-soft)} .get-report .small{color:var(--ink-soft)} .p-asked{background:var(--green-tint);color:#14603A} .p-stopped,.p-none{background:#FBE9E7;color:#8C1D18}
+  dl{display:grid;grid-template-columns:96px 1fr;gap:4px 10px;font-size:.88rem;margin:6px 0 10px} dt{color:var(--ink-soft)} dd{overflow-wrap:anywhere}
+  #toast{position:fixed;left:16px;right:16px;bottom:18px;max-width:520px;margin:0 auto;background:var(--ink);color:#fff;border-radius:11px;padding:14px 18px;z-index:9;visibility:hidden} #toast.on{visibility:visible}
+  button.btn-ghost{border:2px solid var(--line-strong)} button.btn-ghost-inv{border:2px solid rgba(255,255,255,.5)} .score-ring .num{text-align:center}
+  @media(max-width:700px){.two,.timers{grid-template-columns:1fr}} @media(max-width:520px){.pair{grid-template-columns:1fr}.stage{padding:18px 14px 40px}.card{padding:24px 18px}.qline{grid-template-columns:22px 1fr}.qline .qy{grid-column:2;grid-row:2}.qline .ans{grid-column:2;margin:0}}
 
+  .forparents{font-size:.88rem;font-weight:700;color:var(--royal-deep);background:var(--cyan-tint);border-radius:9px;padding:8px 12px;margin-bottom:16px} .hint{color:var(--ink-soft);margin-top:4px}
+  .pick.many{display:flex;gap:12px;align-items:center} .pick.many::before{content:"";flex:0 0 22px;height:22px;border:2px solid var(--line-strong);border-radius:6px;background:#fff;display:grid;place-items:center;font-size:.95rem;line-height:1} .pick.many[aria-pressed="true"]::before{content:"\2713";background:var(--royal);border-color:var(--royal);color:#fff}
+  .dotq{border:1px solid var(--line-strong);border-radius:13px;padding:14px 16px 12px;margin:12px 0} .slidehead{display:flex;justify-content:space-between;gap:12px;align-items:baseline} .slidehead .clear{font-size:.86rem;padding:2px 0}
+  .dotq+.btn,.picks+.btn{margin-top:8px} .hint+.picks{margin-top:12px}
+  .dotrow{display:flex;justify-content:space-between;margin:6px 0 0} .dotrow label{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;min-height:44px;margin:0;padding:8px 1px 4px;cursor:pointer;font-size:.82rem;font-weight:500;line-height:1.2;letter-spacing:0;text-transform:none;text-align:center;color:var(--ink-soft)} .dotrow input[type="radio"]{appearance:none;-webkit-appearance:none;width:28px;height:28px;margin:0;padding:0;border:2px solid var(--ink-soft);border-radius:50%;background:#fff;box-shadow:none;cursor:pointer} .dotrow input[type="radio"]:checked{background:var(--royal);border-color:var(--royal);box-shadow:inset 0 0 0 4px #fff}
+  .agree{color:var(--ink);margin:16px 0 4px} .more{margin:0 0 18px} .more summary{cursor:pointer;color:var(--royal);padding:10px 0} .more p{color:var(--ink);margin:0 0 6px}
+  .gaphint{text-align:center;color:var(--ink-soft);margin-top:22px} .bigq.gap{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0 26px} .bigq.gap input{width:104px;flex:0 0 auto;text-align:center;font-size:1.3rem;font-weight:400;margin:0}
+  .idk{margin-top:12px} .idk[aria-pressed="true"]{border-color:var(--royal);background:var(--blue-tint)}
+  .times .mk{white-space:nowrap;color:var(--ink-soft)} .times .mk i{font-style:normal} .times .mk.yes{color:#14703F} .times .mk.no{color:#B3261E} .times .ta{grid-column:1/-1}
+  ul.times{list-style:none;margin:10px 0 18px;padding:0} .times li{display:grid;grid-template-columns:1fr auto;gap:2px 14px;border-top:1px solid var(--line);padding:12px 0;align-items:baseline} .times li:last-child{border-bottom:1px solid var(--line)} .times .tq{font-variant-numeric:tabular-nums} .times .tc{grid-column:1/-1;color:var(--ink-soft);font-size:.92rem}
+  .fine{color:var(--ink);margin-top:16px} .skipped{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px} .tline{font-size:.9rem} .mail .dots li{margin-bottom:10px}
+  .nav-row .btn{white-space:nowrap}
+</style></head><body>
+<main class="stage" id="stage"></main><div id="toast" role="status"></div>
+<noscript><p style="padding:20px">This page needs a full web browser with JavaScript turned on.</p></noscript>
 <script>
-/* ------------------------------------------------------------------
-   KS2 Readiness Check -- live page (pretest.steps2successedu.com).
-   Scoring runs client-side as the quiz goes; the moment an email is entered
-   at the gate, two things fire in the background (neither blocks the
-   results reveal, both are best-effort): the attempt is logged to Supabase
-   via submit_readiness_attempt, and the database then emails the parent a copy of
-   the report. The email is not added to any mailing list.
-   ------------------------------------------------------------------ */
+const DB_URL = 'https://zjqykodcpvzxesvdamcc.supabase.co', DB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpqcXlrb2RjcHZ6eGVzdmRhbWNjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTEwNDQ4ODMsImV4cCI6MjEwNjYyMDg4M30.tEx58K8j_RKpDvESosLt4MZuJ-Nppk0inQXELQ602g0';
+/* ===== EASY TO CHANGE: comments on the time taken ===== */
+const COMMENTS = {   // HR & Legal, 30 Dec: only beside a right answer, and never "twice as long"
+  quick:"This was very quick for a question like this. If it was worked out on paper, that's excellent.",
+  good:"Great time for this one.",
+  over:"A little over the time we'd aim for.",
+  long:"Over the time we'd aim for."
+};
+const TIMES_GUIDE = "Times are only a guide, especially if your child has extra time in tests.";   // HR & Legal, 30 Dec: must stay wherever comments on speed show
+/* Shares of the target time. PROPOSED: André approves these */
+const LIMITS = { quick:1/3, good:1.25, over:1.75 };
 
-const SUPABASE_URL = 'https://zjqykodcpvzxesvdamcc.supabase.co';
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpqcXlrb2RjcHZ6eGVzdmRhbWNjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTEwNDQ4ODMsImV4cCI6MjEwNjYyMDg4M30.tEx58K8j_RKpDvESosLt4MZuJ-Nppk0inQXELQ602g0';
-let _sb = null;
-function getClient(){
-  if (_sb) return _sb;
-  if (typeof supabase === 'undefined') return null;
-  _sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-  return _sb;
+/* hard: one of the harder questions, the only ones where the "very quick" line may show */
+function timeComment(ms, seconds, right, hard){
+  const x = ms / (seconds*1000);
+  if (!right) return '';
+  if (x < LIMITS.quick && hard) return COMMENTS.quick;
+  return x <= LIMITS.good ? COMMENTS.good : x < LIMITS.over ? COMMENTS.over : COMMENTS.long;
+}
+function clockWords(ms){
+  const s = Math.max(1, Math.round(ms/1000)), m = Math.floor(s/60), r = s % 60;
+  if (s >= 3600) return 'over an hour';
+  return m ? `${m} min${r ? ` ${r} sec` : ''}` : `${s} second${s === 1 ? '' : 's'}`;
 }
 
-
-/* Best-effort, fire-and-forget -- neither of these should ever block or
-   delay the results reveal. A blocked/failed request (ad blockers commonly
-   block Mailchimp's domain, and a slow network shouldn't stall the page)
-   just means this one lead isn't logged; it should never break the UX. */
-function logAttempt(scoreSummaryResult, pct){
-  const client = getClient();
-  if (client){
-    const responses = QUESTIONS.map((q, i) => ({
-      course: q.course, year: q.year, text: q.text, answer: q.answers[0], given: state.answers[i],
-      correct: q.answers.some(a => norm(a) === norm(state.answers[i]))
-    }));
-    client.rpc('submit_readiness_attempt', {
-      p_first_name: state.name || null,
-      p_email: state.email,
-      p_year_group: parseInt(state.yearGroup, 10),
-      p_score: scoreSummaryResult.correct,
-      p_max_score: scoreSummaryResult.total,
-      p_answers: responses
-    }).then(({ error }) => { if (error) console.warn('Readiness attempt log failed', error); })
-      .catch(e => console.warn('Readiness attempt log error', e));
-  }
-
-  // The email is used only to send this report (by the database, after the attempt is saved).
-  // It is NOT added to the Mailchimp list.
-}
-
-const COURSES = [
-  { key:'AS', name:'Addition & Subtraction', accent:'#2AB8BC', tint:'#E0F9FA', productId:'6913898', free:true }, /* £1 plan; parent types ASFREE at checkout (a 100% coupon in the link breaks the £0 checkout) */
-  { key:'MD', name:'Multiplication & Division', accent:'#3D2FC4', tint:'#EEECFF', productId:'6653054' },
-  { key:'FR', name:'Fractions', accent:'#C49A00', tint:'#FFF8CC', productId:'6653056' },
-  { key:'DP', name:'Decimals & Percentages', accent:'#1800AB', tint:'#EEECFF', productId:'6653109' },
-];
-
-/* Teachable checkout links -- coupon_code on the product's own purchase-page
-   URL auto-applies the discount, no code-typing needed. Coupons themselves
-   (READY5 / READY10) are configured in Teachable, not here -- this file only
-   references them.
-
-   READY5 / READY10 have no closing date (André, 9 Dec 2026), so the page
-   makes no deadline or urgency claim about them. The only date shown is the
-   real BUNDLE2026 end (Monday 11 January 2027, 23:59 UK, set in Teachable).
-   After that date this wording must change to the plain £56 price. Never add
-   an urgency claim without a real deadline behind it (UK CMA, Consumer
-   Protection from Unfair Trading Regulations 2008). */
-const CHECKOUT_BASE_URL = 'https://www.steps2successedu.com/purchase';
-const BUNDLE_PRODUCT_ID = '6965790';
-
-function checkoutUrl(productId, couponCode){
-  if (!couponCode) return `${CHECKOUT_BASE_URL}?product_id=${productId}`;
-  return `${CHECKOUT_BASE_URL}?product_id=${productId}&coupon_code=${couponCode}`;
-}
-
-const QUESTIONS = [
-  // Addition & Subtraction
-  { course:'AS', year:3, text:'356 + 278 = ?', answers:['634'] },
-  { course:'AS', year:4, text:'904 − 367 = ?', answers:['537'] },
-  { course:'AS', year:5, text:'12,450 + 3,780 = ?', answers:['16230','16,230'] },
-  { course:'AS', year:4, text:'6,000 − 2,345 = ?', answers:['3655','3,655'] },
-  { course:'AS', year:3, text:'45 + 89 + 132 = ?', answers:['266'] },
-  // Multiplication & Division
-  { course:'MD', year:3, text:'24 × 6 = ?', answers:['144'] },
-  { course:'MD', year:4, text:'156 ÷ 4 = ?', answers:['39'] },
-  { course:'MD', year:5, text:'37 × 12 = ?', answers:['444'] },
-  { course:'MD', year:4, text:'480 ÷ 8 = ?', answers:['60'] },
-  { course:'MD', year:6, text:'23 × 45 = ?', answers:['1035'] },
-  // Fractions
-  { course:'FR', year:3, text:'1/4 + 1/4 = ?', answers:['1/2','2/4','0.5'] },
-  { course:'FR', year:4, text:'What is 3/5 of 20?', answers:['12'] },
-  { course:'FR', year:4, text:'7/8 − 3/8 = ?', answers:['1/2','4/8','0.5'] },
-  { course:'FR', year:6, text:'4 ÷ 1/2 = ?', answers:['8'] },
-  { course:'FR', year:5, text:'Simplify 6/8 to its simplest form.', answers:['3/4','0.75'] },
-  // Decimals & Percentages
-  { course:'DP', year:4, text:'3.5 + 2.75 = ?', answers:['6.25'] },
-  { course:'DP', year:5, text:'What is 25% of 80?', answers:['20'] },
-  { course:'DP', year:4, text:'10 − 4.6 = ?', answers:['5.4'] },
-  { course:'DP', year:5, text:'0.6 × 5 = ?', answers:['3'] },
-  { course:'DP', year:5, text:'What is 10% of 350?', answers:['35'] },
-];
-
-/* Switch to true once report emails are set up (Resend key + verified domain in Supabase).
-   Until then the page shows the full report on screen and does not promise an email. */
-const EMAIL_REPORTS = true;
-
-const YEAR_ORDER = [3,4,5,6];
-const TICK = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>';
-const CLOCK = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>';
-const BOOK = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>';
-const CHART = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg>';
-const LOCK = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
-const FLAG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V4"/><path d="M4 4h13l-2 4 2 4H4"/></svg>';
-const MARK = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15l5-5 4 4 7-9"/><path d="M15 5h5v5"/></svg>';
-
-let state = { screen:'intro', name:'', yearGroup:'5', email:'', answers:new Array(QUESTIONS.length).fill(''), unlocked:false };
-
-const SECTIONS = COURSES.map(c => QUESTIONS.reduce((idx, q, i) => (q.course === c.key ? idx.concat(i) : idx), []));
+const MARK = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15l5-5 4 4 7-9"/><path d="M15 5h5v5"/></svg>';
 
 function esc(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-function norm(s){ return String(s).trim().toLowerCase().replace(/\s+/g,''); }
+/* Draws 3/5 as a stacked fraction, read out as "3/5" */
+function maths(t){ return esc(t).replace(/(\d+)\/(\d+)/g, '<span class="fr" role="img" aria-label="$1/$2"><span>$1</span><span>$2</span></span>'); }
 
-function render(){
-  const stage = document.getElementById('stage');
-  stage.innerHTML = screenHTML();
-  attachHandlers();
-  window.scrollTo({ top:0, behavior:'auto' });
+/* Marks by value: 16230 and 16,230 match, so do 1/2, 4/8 and 0.5. A % or £ sign isn't accepted. */
+function value(s){
+  s = String(s).trim().replace(/−/g,'-').replace(/\s*\/\s*/g,'/');
+  if (/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(s)) s = s.replace(/,/g,'');
+  let m;
+  if ((m = s.match(/^(?:(\d+)\s+)?(\d+)\/(\d+)$/))){ const b = +m[3]; return b ? [(+(m[1]||0))*b + +m[2], b] : null; }
+  s = s.replace(/\s+/g,'');
+  if ((m = s.match(/^(\d*)\.?(\d*)$/)) && (m[1] || m[2])) return [+(m[1]+m[2]), Math.pow(10, m[2].length)];
+  return null;
+}
+function same(a,b){ const x = value(a), y = value(b); return !!x && !!y && x[0]*y[1] === y[0]*x[1]; }
+
+/* ===== Building blocks ===== */
+const btn = (act, label, cls='btn-primary') => `<button type="button" class="btn ${cls}" data-act="${act}">${label}</button>`;
+const link = (act, label) => `<button type="button" class="textlink" data-act="${act}">${label}</button>`;
+const top_ = sub => `<div class="top"><span class="mark">${MARK}</span><span class="brand">Steps 2 Success${sub ? ' &middot; ' + sub : ''}</span></div>`;
+const rail = (n,total) => `<div class="progress-rail" aria-hidden="true">${Array.from({length:total},(_,i) => `<span class="seg"><span style="width:${n>i?100:(n===i?55:0)}%"></span></span>`).join('')}</div>`;
+const emailField = label => `<label for="in-email">${label}</label><input type="email" id="in-email" data-bind="email" placeholder="you@email.com" value="${esc(state.email)}" autocomplete="off">`;
+/* The short line shows. The rest is one click away, above the button. We don't record whether it was opened */
+const more = t => `<details class="more"><summary>More about this</summary><p>${esc(t)}</p></details>`;
+const validEmail = v => v.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+
+/* ===== Moving about ===== */
+let state, tick = null, toastT = null, movedAt = 0;
+const FRESH = [];   // each part of the page adds its own starting values
+const freshState = () => Object.assign({ screen:'home', email:'', err:'', shownAt:0, busy:false }, ...FRESH.map(f => f()));
+const screens = {}, ACT = {}, ENTER = {}, AFTER = [], TYPED = [];
+
+function go(screen, extra){ clearInterval(tick); tick = null; if (screen !== state.screen) state.err = ''; Object.assign(state, extra||{}, { screen }); render(true); movedAt = Date.now(); }
+const justMoved = () => Date.now() - movedAt < 350;
+function render(move){
+  document.getElementById('stage').innerHTML = screens[state.screen]();
+  if (move){ window.scrollTo(0,0); const f = document.querySelector('#stage [data-focus], #stage [tabindex="-1"]'); if (f) f.focus({ preventScroll:true }); }
+  AFTER.forEach(f => f(move));
+}
+function fail(msg, id){ state.err = msg; render(); const el = document.getElementById(id); if (el) el.focus(); }
+function toast(t){ const el = document.getElementById('toast'); el.textContent = t; el.className = 'on'; clearTimeout(toastT); toastT = setTimeout(() => el.className = '', 4500); }
+
+/* Time on one question. It goes by the real clock, so locking the phone doesn't stop it */
+const startTiming = () => { state.shownAt = Date.now(); };
+function addTime(list, i){ const n = Date.now(); list[i] += n - state.shownAt; state.shownAt = n; }
+
+/* One button, which says "Skip" while the answer is empty */
+const nextButton = (act, blank, label, skip) => `<button type="button" class="btn btn-primary" id="nextBtn" data-act="${act}" data-full="${label}" data-skip="${skip}">${blank ? skip : label}</button>`;
+function paintNext(blank){ const b = document.getElementById('nextBtn'); if (b) b.textContent = blank ? b.dataset.skip : b.dataset.full; }
+
+ACT.home = () => { state = freshState(); go('home'); };
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  if (justMoved() && b.closest('#stage')) return;   // the second half of a double tap can't press anything on the next screen
+  const a = b.dataset.act, n = a.indexOf(':');
+  n < 0 ? ACT[a]() : ACT[a.slice(0,n)](a.slice(n+1));
+});
+document.addEventListener('input', e => { const d = e.target.dataset; if (d.bind) state[d.bind] = e.target.value; TYPED.forEach(f => f(e.target, d)); });
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || e.target.tagName !== 'INPUT' || ['checkbox','radio'].includes(e.target.type)) return;
+  const f = ENTER[state.screen]; if (f){ e.preventDefault(); if (!e.repeat) f(e.target); }
+});
+
+/* ===== The parent survey, the five timed questions, and "get in touch" ===== */
+const TOPICS = ['Adding and subtracting','Multiplying and dividing','Fractions','Decimals and percentages'];
+const DONT_KNOW = "I don't know yet";
+/* kind: 'one' = tap one, 'many' = tick any, 'dots' = five dots for each topic. In 'many', the last choice clears the others */
+const SURVEY = [
+  { id:'ready', kind:'one', q:'How ready do you think your child is for the SATs arithmetic test?',
+    a:["I think they're ready","They're getting there","There's a lot to practise","I'm not sure"],
+    reply:["That's good to hear.","Good. It helps to know what to practise next.","That's useful to know. You don't have to do it all at once.","That's a perfectly good answer. It can be hard to tell from home."] },
+  { id:'confident', kind:'many', q:'Which topics do you know your child is confident in?', a:[...TOPICS, DONT_KNOW] },
+  { id:'tricky', kind:'many', q:'Which topics do you know your child finds tricky?', a:[...TOPICS, DONT_KNOW] },
+  { id:'practice', kind:'one', q:'Do you think your child would benefit from more arithmetic practice at home?', a:['Yes, a lot more','Yes, a little more','They already do enough',"I'm not sure"] },
+  { id:'helping', kind:'dots', q:'How confident do you feel helping your child with these arithmetic topics?', a:TOPICS },
+];
+const HELP = { id:'help', kind:'many', q:'What would help you most right now?', a:['Finding the gaps','Clear explanations','More practice questions','Building confidence',"I'm not sure"] };
+const FOR_PARENTS = '<p class="forparents">This survey is for parents and carers to answer, not children.</p>';
+const SURVEY_NAME = 'Parent survey', FIVE_NAME = 'Five timed questions';
+
+/* boxes:'mixed' gives whole number, top and bottom boxes. seconds is the target, not a cut-off */
+const CHALLENGE = [   // our own numbers, in the style of the real papers
+  { topic:'Subtracting', text:'1,003,214 − 45,627 = ?', answer:'957,587', seconds:45 },
+  { topic:'Multiplying', text:'368 × 47 = ?', answer:'17,296', seconds:90 },
+  { topic:'Dividing', text:'5,670 ÷ 35 = ?', answer:'162', seconds:90 },
+  { topic:'Fractions', text:'3 1/4 − 5/6 = ?', answer:'2 5/12', seconds:45, boxes:'mixed' },
+  { topic:'Percentages', text:'35% of 740 = ?', answer:'259', seconds:45 },
+];
+const FIVE = CHALLENGE.length;
+const HIDDEN_TIMER = "You won't see a clock, and there's no cut-off. We still count the time, and you'll see it at the end.";
+const RESULT = ["Those were hard questions. Thank you for giving them a go.", "Those were hard questions, so well done for giving them a go.",
+  "Those were hard questions, so that's good work.", "Those were hard questions, so that's good work.", "Those were hard questions, so that's good work.", "Well done. Those were hard questions, and every one was right."];
+
+/* The words on the "get in touch" screen. HR & Legal, 30 Dec. The database saves exactly this text (2027-01-01-survey-v5b),
+   so a change here needs a new version there too. line: must stay */
+const CONTACT = { heading:'Would you like André to get in touch?',
+  intro:"André is an upper primary teacher and the founder of Steps 2 Success. He has helped hundreds of Key Stage 2 students prepare for the SATs. If you'd like, he can email you about getting your child ready for the SATs arithmetic test.",
+  line:`He'll see your answers and your child's score and times, and may mention our courses. Reply "stop" any time.`,
+  more:"Steps 2 Success makes online courses for SATs arithmetic. André will send one email and one follow-up, then nothing more unless you reply. You won't be added to a mailing list." };
+
+FRESH.push(() => ({ pq:0, picks:{ ready:null, confident:[], tricky:[], practice:null, helping:[null,null,null,null], help:[] },
+  cq:0, ch:CHALLENGE.map(() => ['','','']), chMs:CHALLENGE.map(() => 0), chShow:true, didFive:false }));
+
+function chText(i){
+  const [w,t,b] = state.ch[i].map(x => String(x).trim());
+  if (CHALLENGE[i].boxes !== 'mixed' || (!t && !b)) return w;
+  return `${w ? w + ' ' : ''}${t || '?'}/${b || '?'}`;
+}
+const chBlank = i => !chText(i), chRight = i => same(chText(i), CHALLENGE[i].answer);
+const chScore = () => CHALLENGE.filter((q,i) => chRight(i)).length;
+
+const DOT = ['Not at all','Not very','Not sure','Fairly','Very'];   // saved as 1 to 5
+function dots(q){
+  return q.a.map((t,i) => { const v = state.picks[q.id][i];
+    return `<div class="dotq"><div class="slidehead"><b id="dt${i}">${esc(t)}</b><button type="button" class="textlink clear" data-act="clearDots:${i}" aria-label="Clear my answer for ${esc(t)}" ${v != null ? '' : 'hidden'}>Clear</button></div>
+      <div class="dotrow" role="radiogroup" aria-labelledby="dt${i}">${DOT.map((l,n) => `<label><input type="radio" name="dots${i}" value="${n+1}" data-dot="${i}"${v === n+1 ? ' checked' : ''}><span>${l}</span></label>`).join('')}</div></div>`; }).join('');
+}
+function choices(q){
+  if (q.kind === 'dots') return dots(q);
+  const v = state.picks[q.id], chosen = i => q.kind === 'many' ? v.includes(i) : v === i;
+  return `<div class="picks" role="group" aria-labelledby="pq">${q.a.map((a,i) => `<button type="button" class="pick ${q.kind}" data-act="pick:${i}" aria-pressed="${chosen(i)}">${esc(a)}</button>`).join('')}</div>`;
+}
+const HINT = { many:'Tick as many as you like.', dots:'Choose a dot for each topic. You can leave any of them out.' };
+
+Object.assign(screens, {
+  parent(){ const q = SURVEY[state.pq], last = state.pq === SURVEY.length-1, pick = state.picks[q.id];
+    return `${top_(SURVEY_NAME)}${rail(state.pq, SURVEY.length)}<div class="card">${FOR_PARENTS}<h1 class="body" tabindex="-1" id="pq">${esc(q.q)}</h1>
+    ${HINT[q.kind] ? `<p class="hint">${HINT[q.kind]}</p>` : ''}${choices(q)}
+    ${q.reply ? `<div class="reply" aria-live="polite">${pick != null ? `<p>${esc(q.reply[pick])}</p>` : ''}</div>` : ''}
+    ${btn('pqNext', last ? 'Finish the survey' : 'Next')}
+    ${state.pq ? `<p class="center">${link('pqBack','Back')}</p>` : ''}</div>`; },
+
+  offer5(){ return `${top_(SURVEY_NAME)}<div class="card">${FOR_PARENTS}<h1 tabindex="-1">Thanks, that's the end of the survey.</h1>
+    <div class="extra"><span class="best">Optional extra</span><h2>Would your child like to try 5 timed questions?</h2>
+    <p class="para">They cover all four topics. They're among the harder kinds of question on the paper, and most of these types come up in every recent SATs paper, so missing some is normal.</p>
+    <ul class="dots"><li>Sit with your child, somewhere quiet.</li><li>They'll need a pencil and paper, but no calculator.</li><li>Each question is timed, so you can see how long it took. There's no cut-off.</li></ul>
+    ${state.picks.ready === 2 ? `<p class="para">The ${HAS.checkSize}-question Readiness Check has a mix of easier and harder questions. ${link('check','Try the Readiness Check')}</p>` : ''}
+    <div class="pair">${btn('yes5','Try 5 questions like the ones in past SATs papers','btn-ghost')}${btn('no5','No, thank you','btn-ghost')}</div></div><p class="center">${link('pqLast','Back')}</p></div>`; },
+
+  child(){ return `${top_(FIVE_NAME)}<div class="card wide"><h1 tabindex="-1">Five tricky questions</h1>
+    <p class="para">These are meant to be hard, so it's fine if you don't get them all. Most of these question types come up in every recent SATs paper. Write your working on paper, then type your answer. No calculator, please.</p>
+    <p class="para">Once you start, the questions come one after another. If you don't know one, press "I don't know".</p><h2 class="sect-title">Choose your timer</h2>
+    <div class="timers"><section><h3>Timer showing</h3><p>You'll see a clock counting up. There's no cut-off.</p>${btn('chStart','Start with the timer showing')}</section>
+    <section><h3>Hidden timer</h3><p>${HIDDEN_TIMER}</p>${btn('chHidden','Start with the hidden timer')}</section></div><p class="center">${link('offer5','Back')}</p></div>`; },
+
+  question(){ const i = state.cq, q = CHALLENGE[i], v = state.ch[i];
+    const box = (n,label) => `<input type="text" inputmode="numeric" maxlength="20" data-ch="${n}" value="${esc(v[n])}" aria-label="${label}" autocomplete="off">`;
+    return `${top_(FIVE_NAME)}${rail(i,FIVE)}<div class="card"><div class="qhead"><span class="sect-tag">Question ${i+1} of ${FIVE}</span>${state.chShow ? '<span class="clock" role="timer" id="upclock">0:00</span>' : ''}</div>
+    <div class="bigq" tabindex="-1" data-focus>${maths(q.text)}</div>
+    ${q.boxes === 'mixed' ? `<div class="mixed">${box(0,'Whole number')}<span class="mfrac">${box(1,'Top of the fraction')}<i></i>${box(2,'Bottom of the fraction')}</span></div>` : `<div class="single">${box(0,'Your answer')}</div>`}
+    ${nextButton('chNext', chBlank(i), 'Submit', "I don't know")}</div>`; },
+
+  result(){ const n = chScore();
+    return `${top_(FIVE_NAME)}<div class="card"><div class="center"><h1 class="score" tabindex="-1">You got ${n} out of ${FIVE}</h1><p class="para">${RESULT[n]}</p></div>
+    <ul class="times">${CHALLENGE.map((q,i) => { const blank = chBlank(i), right = chRight(i), c = blank ? '' : timeComment(state.chMs[i], q.seconds, right, true);
+      return `<li><span class="tq">${maths(q.text.replace(' = ?',''))}</span>${blank ? '<b class="mk">I don\'t know</b>' : right ? '<b class="mk yes"><i aria-hidden="true">&#10003;</i> Correct</b>' : '<b class="mk no"><i aria-hidden="true">&#10007;</i> Incorrect</b>'}
+        <span class="ta">${blank ? '' : `Your answer: ${maths(chText(i))}`}${right ? '' : `${blank ? '' : '<br>'}Correct answer: <strong>${maths(q.answer)}</strong>`}</span>${blank ? '' : `<span class="tc">Time: ${clockWords(state.chMs[i])}${c ? `. ${c}` : ''}</span>`}</li>`; }).join('')}</ul>
+    <p class="guide">This is just a snapshot of five tricky questions, so don't read too much into the score.</p>
+    <p class="guide">In the real test, children have about 45 seconds a mark. That's 90 seconds each for the multiplication and division, and 45 for the others. ${TIMES_GUIDE}</p>
+    ${btn('afterFive', HAS.contact ? 'Parents and carers: what to do next' : 'Finish')}</div>`; },
+
+  help(){ return `${top_(SURVEY_NAME)}<div class="card">${FOR_PARENTS}<span class="sect-tag">One more question</span><h1 class="body" tabindex="-1" id="pq">${esc(HELP.q)}</h1><p class="hint">${HINT.many}</p>${choices(HELP)}
+    ${btn('contact','Next')}<p class="center">${link(state.didFive ? 'result' : 'offer5','Back')}</p></div>`; },
+
+  contact(){ return `${top_(SURVEY_NAME)}<div class="card">${FOR_PARENTS}<h1 class="body" tabindex="-1">${CONTACT.heading}</h1><p class="para">${CONTACT.intro}</p>
+    ${emailField('Your email address')}<div class="hint-err" role="alert">${esc(state.err)}</div><p class="agree">${esc(CONTACT.line)}</p>${more(CONTACT.more)}
+    <div class="pair">${btn('askContact','Yes, please get in touch','btn-ghost')}${btn('noContact','No thanks','btn-ghost')}</div>
+    <p class="small center">${link('privacy','Privacy notice')}</p><p class="center">${link('help','Back')}</p></div>`; },
+
+  asked(){ return `${top_(SURVEY_NAME)}<div class="card"><h1 tabindex="-1">Thank you. André will be in touch.</h1>
+    <p class="para wrapany">He'll email you at <strong>${esc(state.email)}</strong>.</p>${note('asked')}${btn('home','Back to the start')}</div>`; },
+
+  finished(){ return `${top_(SURVEY_NAME)}<div class="card"><h1 tabindex="-1">Thank you for taking the survey.</h1>
+    ${note('finished')}<p class="para">If you'd like to see how your child is getting on across all four topics, the free Readiness Check has ${HAS.checkSize} questions.</p>
+    <div class="stack">${btn('check','Try the Readiness Check')}${btn('home','Back to the start','btn-ghost')}</div></div>`; },
+});
+
+function newQuestion(){ go('question'); startTiming(); paintUp(); const i = document.querySelector('[data-ch="0"]'); if (i) i.focus({ preventScroll:true }); }
+
+/* What a parent told us, in words. Only used for a "get in touch" request */
+function surveyAnswers(){
+  const p = state.picks, one = q => p[q.id] == null ? null : q.a[p[q.id]], many = q => p[q.id].map(i => q.a[i]);
+  return { ready:one(SURVEY[0]), confident:many(SURVEY[1]), tricky:many(SURVEY[2]), practice:one(SURVEY[3]), helping:p.helping.slice(), help:many(HELP) };
+}
+/* For the anonymous totals: a plain list of counters to add 1 to. Nothing links them to each other */
+function counters(){
+  const p = state.picks, out = [];
+  if (p.ready != null) out.push('ready:' + p.ready);
+  p.confident.forEach(i => out.push('confident:' + i));
+  p.tricky.forEach(i => out.push('tricky:' + i));
+  if (p.practice != null) out.push('practice:' + p.practice);
+  p.helping.forEach((v,i) => { if (v != null) out.push(`helping${i}:${v}`); });
+  p.help.forEach(i => out.push('help:' + i));
+  return out;
 }
 
-function screenHTML(){
-  if (state.screen === 'intro') return introHTML();
-  if (state.screen.startsWith('section')) return sectionHTML(parseInt(state.screen.replace('section',''),10));
-  if (state.screen === 'gate') return gateHTML();
-  if (state.screen === 'results') return resultsHTML();
-  return '';
-}
+Object.assign(ACT, {
+  parent(){ state = freshState(); go('parent'); },
+  pick(n){ const i = +n, q = state.screen === 'help' ? HELP : SURVEY[state.pq], v = state.picks[q.id], none = q.a.length-1;
+    if (q.kind === 'many') state.picks[q.id] = v.includes(i) ? v.filter(x => x !== i) : i === none ? [none] : [...v.filter(x => x !== none), i].sort();
+    else state.picks[q.id] = v === i ? null : i;   // tap again to clear
+    render(); const b = document.querySelector(`[data-act="pick:${i}"]`); if (b) b.focus({ preventScroll:true }); },
+  clearDots(i){ state.picks.helping[+i] = null; render(); const d = document.querySelector(`[data-dot="${i}"]`); if (d) d.focus({ preventScroll:true }); },
+  pqNext(){ state.pq < SURVEY.length-1 ? go('parent', { pq:state.pq+1 }) : go('offer5'); },
+  pqBack(){ go('parent', { pq:state.pq-1 }); },
+  pqLast(){ go('parent', { pq:SURVEY.length-1 }); },
+  offer5(){ go('offer5'); },
+  yes5(){ go('child', { cq:0, ch:CHALLENGE.map(() => ['','','']), chMs:CHALLENGE.map(() => 0), didFive:false }); },
+  no5(){ state.didFive = false; ACT.afterFive(); },
+  /* Every question is timed. The only choice is whether the clock shows */
+  chStart(){ state.chShow = true; state.cq = 0; newQuestion(); },
+  chHidden(){ state.chShow = false; state.cq = 0; newQuestion(); },
+  chNext(){ addTime(state.chMs, state.cq); if (state.cq < FIVE-1){ state.cq++; return newQuestion(); } go('result', { didFive:true }); },
+  result(){ go('result'); },
+  afterFive(){ go(HAS.contact ? 'help' : 'finished'); },
+  help(){ go('help'); },
+  contact(){ go('contact'); },
+  async askContact(){
+    if (state.busy) return;
+    state.email = state.email.trim(); if (!validEmail(state.email)) return fail('Enter a valid email address.','in-email');
+    const s = state; s.busy = true; let ok = false;
+    try { ok = await SEND.contact(); } catch (e) {}
+    s.busy = false; if (state !== s || s.screen !== 'contact') return;
+    ok ? go('asked') : fail("Sorry, that didn't send. Please try again in a moment.",'in-email'); },
+  /* The totals go in once, at the end, and only for parents who don't ask to be contacted */
+  noContact(){ if (state.busy) return; const c = counters(); state.email = ''; if (c.length) SEND.totals(c); go('finished'); },
+});
+ENTER.question = el => { const all = [...document.querySelectorAll('#stage input')], n = all[all.indexOf(el)+1]; n ? n.focus() : el.blur(); };
+ENTER.contact = () => ACT.askContact();
 
-function topHTML(){
-  return `<div class="top">
-    <span class="mark">${MARK}</span>
-    <span class="brand">Steps 2 Success &middot; Readiness Check</span>
-  </div>`;
-}
+TYPED.push((el,d) => { if (d.dot){
+  if (justMoved()){ el.checked = false; return; }   // the second half of a double tap on "Next"
+  state.picks.helping[+d.dot] = +el.value; const c = document.querySelector(`[data-act="clearDots:${d.dot}"]`); if (c) c.hidden = false; } else if (d.ch){
+  if (el.value.includes('%') && CHALLENGE[state.cq].text.includes('%')) el.value = el.value.replace(/%/g,'');   // "35% of 740" is a number, so a % typed there doesn't go in
+  state.ch[state.cq][+d.ch] = el.value; paintNext(chBlank(state.cq)); } });
+/* The clock that shows on the five questions. It counts up, from the same start as the saved time */
+function paintUp(){ const c = document.getElementById('upclock'); if (!c || state.screen !== 'question') return;
+  const s = Math.max(0, Math.floor((state.chMs[state.cq] + Date.now() - state.shownAt)/1000)); c.textContent = `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`; }
+AFTER.push(() => { if (state.screen === 'question' && state.chShow && !tick) tick = setInterval(paintUp, 250); });
 
-function progressHTML(activeIdx){
-  // activeIdx: -1 for intro, 0-3 for sections, 4 for gate/results (all filled)
-  const segs = COURSES.map((c,i) => {
-    const filled = activeIdx > i ? 'filled' : '';
-    const pct = activeIdx === i ? 60 : (activeIdx > i ? 100 : 0);
-    return `<span class="seg ${filled}"><span style="width:${activeIdx===i?pct:(activeIdx>i?100:0)}%"></span></span>`;
-  }).join('');
-  return `<div class="progress-rail">${segs}</div>`;
-}
+/* ===== The 12-question Readiness Check, one question to a screen ===== */
+const CHECK_MINUTES = 10, OFFER_ENDS = Date.UTC(2027, 0, 12);   // 00:00 UK on 12 January 2027
+const SETTINGS = { offer:'auto' };                              // 'auto' changes by itself. 'before' or 'after' fixes it
+const beforeSwitch = () => SETTINGS.offer === 'auto' ? Date.now() < OFFER_ENDS : SETTINGS.offer === 'before';
+const COURSES = [
+  { key:'AS', name:'Addition and Subtraction' }, { key:'MD', name:'Multiplication and Division' },
+  { key:'FR', name:'Fractions' }, { key:'DP', name:'Decimals and Percentages' },
+];
+/* One from each topic at a time, so running out of time doesn't always hit the same topic.
+   seconds is only used for the made-up times in the practice version. gap: the answer box sits where the missing number goes */
+const QUESTIONS = [
+  { course:'AS', text:'___ + 278 = 634', answer:'356', seconds:45, gap:true },
+  { course:'MD', text:'347 × 9 = ?', answer:'3,123', seconds:45 },
+  { course:'FR', text:'What is 3/5 of 20?', answer:'12', seconds:45 },
+  { course:'DP', text:'10 − 4.6 = ?', answer:'5.4', seconds:45 },
+  { course:'AS', text:'6,000 − 2,345 = ?', answer:'3,655', seconds:45 },
+  { course:'MD', text:'3,794 ÷ 7 = ?', answer:'542', seconds:45 },
+  { course:'FR', text:'5/6 − 3/8 = ?', answer:'11/24', seconds:45 },
+  { course:'DP', text:'What is 65% of 480?', answer:'312', seconds:45 },
+  { course:'AS', text:'12,450 + 3,780 = ?', answer:'16,230', seconds:45 },
+  { course:'MD', text:'234 × 56 = ?', answer:'13,104', seconds:90 },
+  { course:'FR', text:'1/2 ÷ 4 = ?', answer:'1/8', seconds:45 },
+  { course:'DP', text:'0.6 × 5 = ?', answer:'3', seconds:45 },
+];
+const LAST = QUESTIONS.length - 1;
+FRESH.push(() => ({ name:'', yearGroup:'6', answers:QUESTIONS.map(() => ''), qMs:QUESTIONS.map(() => 0), qi:0, checkTimed:true, ranOut:false, checkEnd:0, started:0, took:0, idk:QUESTIONS.map(() => false), sentTo:'' }));
 
-function introHTML(){
-  return `${topHTML()}${progressHTML(-1)}
-    <div class="card fade-in">
-      <span class="eyebrow">${CLOCK} Free &middot; 10–15 minutes</span>
-      <h1>Find out where your child is confident, and where to start next, before the real SATs paper.</h1>
-      <p class="lede">20 questions across Addition &amp; Subtraction, Multiplication &amp; Division, Fractions, and Decimals &amp; Percentages, spanning Year 3 to Year 6 content, so you can see which areas may need more practice.</p>
-      <div class="facts">
-        <span class="f">${BOOK} 4 short sections, 5 questions each</span>
-        <span class="f">${CHART} Personalised report at the end</span>
-      </div>
-      <div class="field-row">
-        <div>
-          <label for="in-name">Child's first name</label>
-          <input type="text" id="in-name" placeholder="e.g. Alex" value="${esc(state.name)}" />
-        </div>
-        <div>
-          <label for="in-year">Current year group</label>
-          <select id="in-year">
-            ${[3,4,5,6].map(y => `<option value="${y}" ${state.yearGroup==String(y)?'selected':''}>Year ${y}</option>`).join('')}
-          </select>
-        </div>
-      </div>
-      <div class="hint-err" id="intro-err"></div>
-      <button class="btn btn-primary" id="btn-start">Start the readiness check</button>
-    </div>`;
-}
+/* The words on the email screen. HR & Legal, 30 Dec. The database saves exactly this text (2027-01-01-check-v6),
+   so a change here needs a new version there too. line: must stay, and so must saying that the report comes by email */
+const REPORT = { heading:"Get the full report, with André's comments",
+  text:"We'll email you the full report: every question, the score on each topic, the time taken, and André's comments on what went well and what to practise first.",
+  intro:'André is an upper primary teacher and the founder of Steps 2 Success. He has helped hundreds of Key Stage 2 students prepare for the SATs.',
+  line:`André may also send one follow-up about your child's results and our courses. Reply "stop" any time.`,
+  more:"Steps 2 Success makes online courses for SATs arithmetic. André's comments are chosen from his advice to match your child's scores and times. After the follow-up we won't email you again unless you reply, and you won't be added to a mailing list. We also use your email to see whether you later join one of our courses." };
 
-function sectionHTML(sIdx){
-  const course = COURSES[sIdx];
-  const qIdxs = SECTIONS[sIdx];
-  const rows = qIdxs.map((qi, n) => {
-    const q = QUESTIONS[qi];
-    return `<div class="q">
-        <span class="qn">${n+1}</span>
-        <span class="qtext">${esc(q.text)}</span>
-        <input type="text" inputmode="text" data-qi="${qi}" value="${esc(state.answers[qi])}" placeholder="?" />
-      </div>`;
-  }).join('');
-
-  return `${topHTML()}${progressHTML(sIdx)}
-    <div class="card fade-in">
-      <div class="sect-head">
-        <span class="sect-dot" style="background:${course.accent}"></span>
-        <span class="sect-tag">Section ${sIdx+1} of 4</span>
-      </div>
-      <h2 class="sect-title">${esc(course.name)}</h2>
-      <p class="sect-sub">Take your best guess on each one. There's no pressure, this just shapes the report at the end.</p>
-      <div class="qlist">${rows}</div>
-      <div class="nav-row">
-        ${sIdx > 0 ? `<button class="btn btn-ghost" id="btn-back">Back</button>` : ''}
-        <button class="btn btn-primary" id="btn-next">${sIdx < 3 ? 'Continue' : 'See my report'}</button>
-      </div>
-    </div>`;
-}
-
+const isBlank = i => !String(state.answers[i]).trim(), isRightAt = i => same(state.answers[i], QUESTIONS[i].answer);
+/* "Not reached": blank, after the last question answered or marked "I don't know", when the time ran out. Earlier blanks are "No answer" and count */
+function lastAnswered(){ let n = -1; state.answers.forEach((a,i) => { if (!isBlank(i)) n = i; }); return n; }
+const lastSeen = () => Math.max(lastAnswered(), state.idk.lastIndexOf(true));
+const reached = i => !state.ranOut || i <= lastSeen();
+const toDo = i => isBlank(i) && !state.idk[i];   // skipped, and not marked "I don't know"
+/* What is saved for each question. "I don't know" goes in words, so the report can tell it from a skipped question.
+   The practice report is built from exactly this too */
+const YEARS = [3,4,4,4,4,5,6,6,5,5,6,5];   // same order as the questions. For the dashboard only
+const secs = ms => Math.max(1, Math.round(ms/1000));
+const answersToSend = () => QUESTIONS.map((q,i) => ({ q:i, course:q.course, year:YEARS[i], text:q.text, answer:q.answer, given:!isBlank(i) ? String(state.answers[i]).trim() : state.idk[i] ? "I don't know" : '', correct:isRightAt(i),
+  seconds:isBlank(i) ? null : secs(state.qMs[i]), timer:state.checkTimed ? 'countdown' : 'hidden', ran_out:state.ranOut, total_seconds:secs(state.took) }));
 function scoreSummary(){
-  const byCourse = {}; COURSES.forEach(c => byCourse[c.key] = { correct:0, total:0 });
-  const byYear = {}; YEAR_ORDER.forEach(y => byYear[y] = { correct:0, total:0 });
-  let correct = 0;
-  QUESTIONS.forEach((q,i) => {
-    const isRight = q.answers.some(a => norm(a) === norm(state.answers[i]));
-    byCourse[q.course].total++; byYear[q.year].total++;
-    if (isRight){ correct++; byCourse[q.course].correct++; byYear[q.year].correct++; }
-  });
-  return { correct, total:QUESTIONS.length, byCourse, byYear };
+  const byCourse = {}; let correct = 0, got = 0; COURSES.forEach(c => byCourse[c.key] = { correct:0, total:0 });
+  QUESTIONS.forEach((q,i) => { if (!reached(i)) return; got++; byCourse[q.course].total++; if (isRightAt(i)){ correct++; byCourse[q.course].correct++; } });
+  return { correct, reached:got, missed:QUESTIONS.length-got, byCourse };
+}
+function howLong(){ const m = Math.round(state.took/60000); return state.took < 60000 ? 'under a minute' : state.took > 3600000 ? 'over an hour' : m === 1 ? '1 minute' : `${m} minutes`; }
+const who = () => state.name.trim() || 'Your child';
+
+const CHECK_NAME = 'Readiness Check';
+Object.assign(screens, {
+  checkIntro(){ return `${top_(CHECK_NAME)}<div class="card">
+    <span class="eyebrow">Free &middot; 12 questions</span>
+    <h1 tabindex="-1">Find out where your child is confident, and where to start next, before the real SATs paper.</h1>
+    <p class="lede">12 questions across Addition &amp; Subtraction, Multiplication &amp; Division, Fractions, and Decimals &amp; Percentages, so you can see which areas may need more practice.</p>
+    <div class="facts"><span class="f">3 questions on each topic</span><span class="f">Score straight away. Add your email for the full report, with André's comments.</span></div>
+    <div class="field-row"><div><label for="in-name">Child's first name (optional)</label><input type="text" id="in-name" data-bind="name" maxlength="30" placeholder="e.g. Alex" value="${esc(state.name)}" autocomplete="off"></div>
+    <div><label for="in-year">Current year group</label><select id="in-year" data-bind="yearGroup">${[3,4,5,6].map(y => `<option value="${y}" ${state.yearGroup==y?'selected':''}>Year ${y}</option>`).join('')}</select></div></div>
+    ${btn('checkReady','Start the readiness check')}</div>`; },
+
+  checkReady(){ return `${top_(CHECK_NAME)}<div class="card wide"><h1 class="body" tabindex="-1">There are 12 questions.</h1>
+    <p class="para">Have a pencil and paper ready, and no calculator. If you get stuck, skip the question and come back to it later. If you don't know it, press "I don't know".</p><h2 class="sect-title">Choose your timer</h2>
+    <div class="timers"><section><h3>${CHECK_MINUTES}-minute countdown</h3><p>You'll see a clock counting down from ${CHECK_MINUTES} minutes. The check ends when it reaches zero.</p>${btn('checkTimed','Start with the countdown')}</section>
+    <section><h3>Hidden timer</h3><p>${HIDDEN_TIMER}</p>${btn('checkUntimed','Start with the hidden timer')}</section></div></div>`; },
+
+  one(){ const i = state.qi, q = QUESTIONS[i];
+    return `${top_(CHECK_NAME)}<div class="card"><div class="qhead"><h2 class="sect-tag" tabindex="-1">Question ${i+1} of 12</h2>${clockHTML()}</div>${barHTML()}
+    ${q.gap ? `<p class="gaphint" id="qtext">Type the missing number in the box.</p><div class="bigq gap">${maths(q.text).replace('___', answerBox(i,`Missing number: what plus 278 equals 634?`))}</div>`
+      : `<div class="bigq" id="qtext">${maths(q.text)}</div><div class="single">${answerBox(i,'Your answer')}</div>`}
+    <div class="nav-row">${i ? btn('oneBack','Back','btn-ghost') : ''}${nextButton('oneNext', isBlank(i), i === LAST ? 'Finish' : 'Next', !state.idk[i] ? 'Skip for now' : i === LAST ? 'Finish' : 'Next')}</div>
+    <button type="button" class="btn btn-ghost idk" id="idkBtn" data-act="oneIdk" aria-pressed="${state.idk[i]}">I don't know</button></div>`; },
+
+  /* Only shows if something was skipped */
+  review(){ const left = QUESTIONS.map((q,i) => i).filter(toDo);
+    return `${top_(CHECK_NAME)}<div class="card"><div class="qhead"><h1 class="body" tabindex="-1">You skipped ${left.length === 1 ? 'one question' : `${left.length} questions`}.</h1>${clockHTML()}</div>${barHTML()}
+    <p class="para">Would you like to go back to ${left.length === 1 ? 'it' : 'any of them'}?</p><div class="skipped">${left.map(i => btn('oneGo:' + i, `Question ${i+1}`, 'btn-ghost sm')).join('')}</div>${btn('finishCheck','Finish')}</div>`; },
+
+  score(){ const s = scoreSummary(), out = `That's the ${CHECK_MINUTES} minutes. Well done for giving it a go.`;
+    if (lastAnswered() < 0) return `${top_(CHECK_NAME)}<div class="card">${state.ranOut ? `<p class="para">${out}</p>` : ''}<h1 class="body" tabindex="-1">No questions were answered this time. You can try again whenever you like.</h1>${btn('home','Back to the start')}</div>`;
+    return `${top_(CHECK_NAME)}<div class="card center"><p class="para">${state.ranOut ? out : 'Well done for finishing.'}</p>
+    <h1 class="score" tabindex="-1">You got ${s.correct} out of 12, in ${howLong()}</h1>
+    ${s.missed ? `<p class="para">${s.missed === 1 ? 'Time ran out before the last question.' : `Time ran out before the last ${s.missed} questions.`}</p>` : ''}
+    <p class="guide">It's a quick check, so use it as a guide to where to start.</p>
+    ${btn('gate','Parents and carers: get the full report by email')}</div>`; },
+
+  gate(){ return `${top_(CHECK_NAME)}<div class="card"><h1 tabindex="-1">${REPORT.heading}</h1>
+      <p class="para tight">${REPORT.text}</p><p class="para">${REPORT.intro}</p>
+      ${emailField("Parent or carer's email address")}<div class="hint-err" role="alert">${esc(state.err)}</div>
+      <p class="agree">${esc(REPORT.line)}</p>${more(REPORT.more)}
+      ${btn('unlock','Send me the report')}
+      <p class="small">Parents and carers only, please. ${link('privacy','Privacy notice')}</p>${note('gate')}<p class="center">${link('score','Back to the score')}</p></div>`; },
+
+  confirm(){ return `${top_(CHECK_NAME)}<div class="card"><h1 tabindex="-1">Is this the right address?</h1>
+    <p class="para wrapany">We'll send the report to: <strong>${esc(state.email)}</strong></p><div class="hint-err" role="alert">${esc(state.err)}</div><div class="pair">${btn('sendReport','Send')}${btn('gate','Change it','btn-ghost')}</div></div>`; },
+
+  inbox(){ return `${top_(CHECK_NAME)}<div class="card"><h1 tabindex="-1">Check your inbox</h1>
+    <p class="para wrapany">Your report is on its way to <strong>${esc(state.email)}</strong>. It can take a few minutes. If you can't see it, look in your junk or spam folder.</p>
+    <p class="para">Is that address wrong? ${link('fixEmail','Change it and send again')}</p>${note('inbox')}${coursesLine()}</div>`; },
+
+  fixEmail(){ return `${top_(CHECK_NAME)}<div class="card"><h1 tabindex="-1">What's the right address?</h1>${emailField("Parent or carer's email address")}
+    <div class="hint-err" role="alert">${esc(state.err)}</div>${btn('resend','Send my report')}</div>`; },
+});
+
+const answerBox = (i, label) => `<input type="text" id="in-answer" data-qi="${i}" maxlength="20" value="${esc(state.answers[i])}" autocomplete="off" aria-label="${label}" aria-describedby="qtext" inputmode="${QUESTIONS[i].answer.includes('/') ? 'text' : 'decimal'}">`;
+const clockHTML = () => state.checkTimed ? '<span class="clock" role="timer" id="clock"></span>' : '';
+const barHTML = () => state.checkTimed ? '<div class="tbar" aria-hidden="true"><span id="tbar"></span></div>' : '';
+function coursesLine(){
+  return `<p class="guide">The ${link('see:free','Addition and Subtraction course')} is free with code ASFREE. READY5 takes 5% off any single paid course${beforeSwitch()
+    ? `. All four courses are in the ${link('see:bundle','bundle')}: £44 with code BUNDLE2026 until Monday 11 January 2027, then £56.`
+    : `, and READY10 takes 10% off the ${link('see:bundle','bundle')} of all four.`}</p>`;
 }
 
-function gateHTML(){
+/* The countdown goes by the real time, so locking the phone doesn't stop it */
+const counting = () => state.checkTimed && (state.screen === 'one' || state.screen === 'review');
+function paintClock(){
+  if (!counting()) return;
+  const ms = Math.max(0, state.checkEnd - Date.now()), left = Math.ceil(ms/1000), c = document.getElementById('clock'), b = document.getElementById('tbar');
+  if (c) c.textContent = `${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;
+  if (b) b.style.width = ms/(CHECK_MINUTES*600) + '%';
+  if (left) return;
+  if (state.screen === 'one') addTime(state.qMs, state.qi);
+  state.ranOut = true; state.took = CHECK_MINUTES*60000; go('score');
+}
+AFTER.push(() => { if (counting()){ paintClock(); if (counting() && !tick) tick = setInterval(paintClock, 200); } });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && tick) paintClock(); });
+
+function showOne(i){ go('one', { qi:i }); startTiming(); const el = document.getElementById('in-answer'); if (el) el.focus({ preventScroll:true }); }
+function leaveOne(to){ addTime(state.qMs, state.qi); to(); }
+function startCheck(timed){ const n = Date.now(); Object.assign(state, { checkTimed:timed, started:n, checkEnd:n + CHECK_MINUTES*60000, answers:QUESTIONS.map(() => ''), idk:QUESTIONS.map(() => false), qMs:QUESTIONS.map(() => 0), ranOut:false, took:0 }); showOne(0); }
+function endCheck(){ state.took = Date.now() - state.started; go('score'); }
+async function send(sender, next, screen, box){
+  if (state.busy) return;
+  const s = state; s.busy = true; let ok = false;
+  try { ok = await sender(); } catch (e) {}
+  s.busy = false; if (state !== s || s.screen !== screen) return;
+  ok ? go(next) : fail("Sorry, that didn't send. Please try again in a moment.", box);
+}
+/* One button, two parts: the report, then the request that lets André send one follow-up. If only the second fails, trying again doesn't send the report twice */
+async function sendBoth(){
+  const s = state, to = s.email;
+  if (s.sentTo !== to){ if (!await SEND.report()) return false; s.sentTo = to; }
+  if (await SEND.followUp(to) !== true) return false;
+  s.sentTo = ''; return true;
+}
+const emailOK = () => { state.email = state.email.trim(); return validEmail(state.email) || (fail('Enter a valid email address to get the report.','in-email'), false); };
+
+Object.assign(ACT, {
+  check(){ const { name, yearGroup } = state; state = Object.assign(freshState(), { name, yearGroup }); go('checkIntro'); },
+  checkReady(){ state.name = state.name.trim(); go('checkReady'); },
+  checkTimed(){ startCheck(true); },
+  checkUntimed(){ startCheck(false); },
+  oneBack(){ leaveOne(() => showOne(state.qi-1)); },
+  oneNext(){ leaveOne(() => state.qi < LAST ? showOne(state.qi+1) : QUESTIONS.some((q,i) => toDo(i)) ? go('review') : endCheck()); },
+  /* Counts as not correct, and isn't offered again at the end. Typing an answer later undoes it */
+  oneIdk(){ state.answers[state.qi] = ''; state.idk[state.qi] = true; ACT.oneNext(); },
+  oneGo(i){ showOne(+i); },
+  finishCheck(){ endCheck(); },
+  score(){ go('score'); },
+  gate(){ go('gate'); },
+  unlock(){ if (emailOK()) go('confirm'); },
+  sendReport(){ return send(sendBoth, 'inbox', 'confirm'); },
+  inbox(){ go('inbox'); },
+  fixEmail(){ go('fixEmail'); },
+  resend(){ if (emailOK()) return send(sendBoth, 'inbox', 'fixEmail', 'in-email'); },
+});
+/* Return goes on to the next question only once there's an answer. It never finishes the check */
+ENTER.one = el => { if (justMoved()) return; !isBlank(state.qi) && state.qi < LAST ? ACT.oneNext() : el.blur(); };
+ENTER.checkIntro = () => ACT.checkReady(); ENTER.gate = () => ACT.unlock(); ENTER.fixEmail = () => ACT.resend();
+TYPED.push((el,d) => { if (d.qi){ state.answers[+d.qi] = el.value; if (state.idk[+d.qi]){ state.idk[+d.qi] = false; document.getElementById('nextBtn').dataset.skip = 'Skip for now'; document.getElementById('idkBtn').setAttribute('aria-pressed','false'); } paintNext(isBlank(+d.qi)); } });
+
+/* ===== The first screen. HAS says which parts this version of the page has ===== */
+screens.home = () => `${top_('')}<h1 class="vh" tabindex="-1">Steps 2 Success: free ways to see how your child is getting on</h1><div class="two">
+  <section class="opt b"><span class="best">Parent survey</span><h2>How much do you know about your child's readiness for SATs?</h2>
+    <p>A short survey for parents and carers. Five quick questions about how your child is getting on with SATs arithmetic.</p>
+    <p class="sm">${HAS.contact ? 'Free. We only count answers, not names, unless you ask André to get in touch.' : "Free. Your answers aren't saved."}</p>${btn('parent','Take the parent survey')}</section>
+  <section class="opt"><span class="best">For your child</span><h2>Take the ${HAS.checkSize}-question Readiness Check to see how your child is getting on.</h2>
+    <p>${HAS.checkSize === 12 ? '12 questions, three on each topic. Choose a 10-minute countdown or a hidden timer.' : '20 questions, five on each topic. It takes about 10 to 15 minutes.'}</p>
+    <p class="sm">Free. Add your email for the full report, with André's comments.</p>${btn('check','Start the Readiness Check')}</section>
+</div><p class="guide center">The Readiness Check is quick, so use it as a guide to where to start.</p>`;
+
+/* ===== The full live version. It saves only through three database functions, and reads nothing back ===== */
+const HAS = { contact:true, checkSize:12 };
+const note = () => '';
+const CONSENT_VERSION = '2027-01-01-survey-v5b';   // must match the wording held in the database. A new wording needs a new version
+const REPORT_VERSION = '2027-01-01-check-v6';   // the same for the report
+async function rpc(name, body){
+  const r = await fetch(`${DB_URL}/rest/v1/rpc/${name}`, { method:'POST', headers:{ 'Content-Type':'application/json', apikey:DB_KEY, Authorization:`Bearer ${DB_KEY}` }, body:JSON.stringify(body) });
+  if (!r.ok) throw new Error(name + ' ' + r.status);
+  const t = await r.text(); return t ? JSON.parse(t) : null;
+}
+/* A random code for each check, sent only with the request that goes with the report. If the parent corrects their address, the database marks the first request as replaced. No code only means nothing is marked */
+const newCode = () => { try { const b = crypto.getRandomValues(new Uint8Array(16)); b[6] = b[6] & 15 | 64; b[8] = b[8] & 63 | 128;
+  return [...b].map((x,i) => ([4,6,8,10].includes(i) ? '-' : '') + x.toString(16).padStart(2,'0')).join(''); } catch (e) { return null; } };
+FRESH.push(() => ({ code:newCode() }));
+async function saveCheck(){
   const s = scoreSummary();
-  const pct = Math.round(s.correct / s.total * 100);
-  const name = esc(state.name || 'Your child');
-  return `${topHTML()}${progressHTML(4)}
-    <div class="card wide fade-in">
-      <div class="score-only">
-        <div class="greet">${name}'s score</div>
-        <div class="score-ring" style="--pct:${pct}"><span class="num">${s.correct}<small>of ${s.total}</small></span></div>
-        <p>Well done for finishing all 20 questions.</p>
-      </div>
-      <div class="get-report">
-        <h3>Get ${esc(possessive())} full report</h3>
-        <ul>
-          <li>${TICK}<span>Every question, with what was right and the correct answer for anything missed</span></li>
-          <li>${TICK}<span>A score for each strand: Addition &amp; Subtraction, Multiplication &amp; Division, Fractions, and Decimals &amp; Percentages</span></li>
-          <li>${TICK}<span>A rough year level for each strand, showing where to look first</span></li>
-          <li>${TICK}<span>Where to start next</span></li>
-        </ul>
-        <label for="in-email" style="display:block;font-weight:700;font-size:.88rem;color:var(--royal-deep);margin-bottom:6px">Parent or carer's email address</label>
-        <input type="email" id="in-email" placeholder="you@email.com" autocomplete="email" />
-        <div class="hint-err" id="gate-err"></div>
-        <button class="btn btn-primary" id="btn-unlock">${EMAIL_REPORTS ? 'Show and email my report' : 'Show my report'}</button>
-        <p class="small">Grown-ups only, please. ${EMAIL_REPORTS ? "We'll show the report here and email you a copy to keep." : ''} We use your email to send this report and to see whether you later join one of our courses. It is not added to any mailing list, and we won't send you marketing emails. <a href="https://www.steps2successedu.com/p/privacy" target="_blank" rel="noopener">Privacy notice</a></p>
-      </div>
-    </div>`;
+  const r = await rpc('submit_readiness_attempt', { p_first_name:state.name.trim() || null, p_email:state.email, p_year_group:+state.yearGroup, p_score:s.correct, p_max_score:QUESTIONS.length,
+    p_answers:answersToSend() });
+  return !!r && r.success === true;
 }
+const SEND = {
+  report:saveCheck,
+  contact:async () => await rpc('request_contact', { p_email:state.email, p_consent_version:CONSENT_VERSION, p_answers:counters(),
+    p_five_right:state.didFive ? chScore() : null, p_five_seconds:state.didFive ? CHALLENGE.map((q,i) => chBlank(i) ? null : secs(state.chMs[i])) : null, p_check_code:null }) === true,
+  /* Goes with the report, so André can send one follow-up: the email address only. No survey answers and no score */
+  followUp:async to => await rpc('request_contact', { p_email:to, p_consent_version:REPORT_VERSION, p_answers:[], p_five_right:null, p_five_seconds:null, p_check_code:state.code }) === true,
+  /* If this fails, a parent's answers just aren't counted. They don't need to know */
+  totals:c => { rpc('count_survey', { p_counters:c }).catch(() => {}); },
+};
+const openTab = u => window.open(u, '_blank', 'noopener');
+Object.assign(ACT, {
+  privacy(){ openTab('https://www.steps2successedu.com/p/privacy'); },
+  see(k){ openTab(k === 'free' ? 'https://www.steps2successedu.com/' : 'https://www.steps2successedu.com/p/arithmetic-mastery-complete-bundle'); },
+});
 
-/* Rough year level for one strand: the highest year where every question at
-   that year and below was right, and the first year with a wrong answer.
-   Five questions per strand, so this is a guide, not a grade. */
-function strandLevel(key){
-  const qs = QUESTIONS.map((q, i) => ({ q, right: isRightAt(i) })).filter(x => x.q.course === key);
-  const years = [...new Set(qs.map(x => x.q.year))].sort((a, b) => a - b);
-  let secure = null, gap = null;
-  for (const y of years){
-    if (qs.filter(x => x.q.year === y).every(x => x.right)) secure = y; else { gap = y; break; }
-  }
-  if (gap === null) return `Every question right, up to Year ${years[years.length - 1]} content`;
-  if (secure === null) return `First missed question: Year ${gap} content`;
-  return `Every question right up to Year ${secure} content. First missed question: Year ${gap}`;
-}
-
-function isRightAt(i){ return QUESTIONS[i].answers.some(a => norm(a) === norm(state.answers[i])); }
-
-function possessive(){ return state.name ? state.name + "'s" : 'their'; }
-
-/* Which year-levels are actually weak (under 80% correct), phrased as a range
-   where they're contiguous ("Years 4-6"). Used in the verdict below. */
-function gapYearsSummary(byYear){
-  const weak = YEAR_ORDER.filter(y => { const d = byYear[y]; return d.total && (d.correct / d.total) < 0.8; });
-  if (!weak.length) return null;
-  const isContiguous = weak.length > 1 && weak.every((y, i) => i === 0 || y === weak[i - 1] + 1);
-  let yearsPhrase;
-  if (weak.length === 1) yearsPhrase = `Year ${weak[0]}`;
-  else if (isContiguous) yearsPhrase = `Years ${weak[0]}–${weak[weak.length - 1]}`;
-  else yearsPhrase = 'Years ' + weak.slice(0, -1).join(', ') + ' and ' + weak[weak.length - 1];
-  return { weak, yearsPhrase };
-}
-
-function verdictCopy(pct, byYear){
-  const name = esc(state.name || 'Your child');
-  const gaps = gapYearsSummary(byYear);
-
-  if (!gaps){
-    return { label:'A strong set of answers', body:`${name} got most questions right at every year level tested. Timed practice papers are a good next step, to build speed.` };
-  }
-  const g = gaps.yearsPhrase;
-  if (pct < 45) return { label:'Some topics to work on', body:`${name} found a lot of these questions tricky this time, and that's useful to know. The questions to look at are in ${g} content. Working through the topics one step at a time, starting with the one suggested below, is a good way in.` };
-  if (pct < 80) return { label:'Some strengths, and some topics to work on', body:`${name} has real strengths to build on, and missed some questions in ${g} content. Those are worth practising, because similar questions come up on the arithmetic paper.` };
-  return { label:'Doing well, with a little to polish', body:`${name} is doing well overall. The next thing to practise is ${g} content. A little practice there could pick up extra marks.` };
-}
-
-function weakestCourse(byCourse){
-  let worst = null, worstPct = 101;
-  COURSES.forEach(c => {
-    const d = byCourse[c.key]; const pct = d.total ? (d.correct/d.total*100) : 100;
-    if (pct < worstPct){ worstPct = pct; worst = c; }
-  });
-  return worst;
-}
-
-/* The "Where to go next" line. Says "one of" when topics tie for lowest, and
-   names no topic when everything was right. */
-function nextStepCopy(byCourse, worst){
-  const p = esc(possessive());
-  const low = byCourse[worst.key].correct;
-  if (COURSES.every(c => byCourse[c.key].correct === byCourse[c.key].total)) return `Every question was right, so there's no single topic to start with. The bundle has all four courses and four full practice papers.`;
-  const tied = COURSES.filter(c => byCourse[c.key].correct === low).length > 1;
-  return `A good place to start is ${esc(worst.name)}, ${tied ? `one of ${p} lowest-scoring areas` : `${p} lowest-scoring area`}. Or get all four courses in the bundle.`;
-}
-
-function resultsHTML(){
-  const s = scoreSummary();
-  const pct = Math.round(s.correct / s.total * 100);
-  const v = verdictCopy(pct, s.byYear);
-  const worst = weakestCourse(s.byCourse);
-
-  const courseRows = COURSES.map(c => {
-    const d = s.byCourse[c.key]; const p = d.total ? Math.round(d.correct/d.total*100) : 0;
-    return `<div class="bd-row">
-        <span class="bd-label">${esc(c.name)}</span>
-        <div class="bd-track"><span class="bd-fill" style="width:${p}%;background:${c.accent}"></span></div>
-        <span class="bd-score">${d.correct}/${d.total}</span>
-      </div>`;
-  }).join('');
-
-  const yearRows = YEAR_ORDER.map(y => {
-    const d = s.byYear[y]; const p = d.total ? Math.round(d.correct/d.total*100) : 0;
-    return `<div class="bd-row">
-        <span class="bd-label">Year ${y} content</span>
-        <div class="yr-track"><span class="yr-fill" style="width:${p}%"></span></div>
-        <span class="bd-score">${d.correct}/${d.total}</span>
-      </div>`;
-  }).join('');
-
-  const strandCards = COURSES.map(c => {
-    const d = s.byCourse[c.key];
-    const lines = QUESTIONS.map((q, i) => ({ q, i })).filter(x => x.q.course === c.key).sort((a, b) => a.q.year - b.q.year).map(({ q, i }) => {
-      const ok = isRightAt(i);
-      const given = String(state.answers[i] || '').trim();
-      return `<div class="qline"><span class="ic ${ok ? 'ok' : 'no'}">${ok ? '✓' : '✗'}</span><span class="qt">${esc(q.text)}</span><span class="qy">Year ${q.year}</span>
-        ${ok ? '' : `<span class="ans">Answered: ${given ? esc(given) : 'no answer'} · Correct answer: <strong>${esc(q.answers[0])}</strong></span>`}</div>`;
-    }).join('');
-    return `<div class="strand"><div class="strand-h"><b>${esc(c.name)}</b><span>${d.correct}/${d.total}</span></div>
-      <div class="strand-level">${strandLevel(c.key)}</div>${lines}</div>`;
-  }).join('');
-
-  return `${topHTML()}${progressHTML(4)}
-    <div class="card wide fade-in">
-      <div class="result-top">
-        <div class="greet">${esc(state.name || 'Your child')}'s readiness report &middot; Year ${esc(state.yearGroup)}</div>
-        <div class="score-ring" style="--pct:${pct}"><span class="num">${s.correct}<small>of ${s.total}</small></span></div>
-      </div>
-
-      ${state.emailSent ? `<div class="sent-note">A copy of this report is on its way to <strong>${esc(state.email)}</strong>. If it hasn't arrived in a few minutes, check your junk folder.</div>` : ''}
-      <div class="verdict"><div class="vlabel">${v.label}.</div><div class="vbody">${v.body}</div><div class="vbody" style="margin-top:10px">This check has 5 questions a topic, so it's a guide to where to start, not a grade or a prediction of a SATs result.</div></div>
-
-      <div class="sect-block">
-        <div class="breakdown-h"><h3>By course</h3><span class="rule"></span></div>
-        ${courseRows}
-      </div>
-
-      <div class="sect-block">
-        <div class="breakdown-h"><h3>By year-group content</h3><span class="rule"></span></div>
-        ${yearRows}
-      </div>
-
-      <div class="sect-block">
-        <div class="breakdown-h"><h3>Strand by strand</h3><span class="rule"></span></div>
-        ${strandCards}
-      </div>
-
-      <div class="cta">
-        <h3>Where to go next</h3>
-        <p>${nextStepCopy(s.byCourse, worst)}</p>
-        <div class="cta-options">
-          <div class="cta-opt">
-            <span class="cta-opt-h">Single course</span>
-            <span class="cta-opt-code">${worst.free ? 'ASFREE' : 'READY5'}</span>
-            <span class="cta-opt-d">${worst.free ? `${esc(worst.name)} is free. Use ASFREE at the checkout. No card details needed.` : `5% off ${esc(worst.name)}`}</span>
-            <button class="btn btn-ghost-inv" id="btn-cta-single">${worst.free ? 'Get the free course' : `Start with ${esc(worst.name)}`}</button>
-          </div>
-          <div class="cta-opt featured">
-            <span class="cta-opt-h">Full bundle</span>
-            <span class="cta-opt-code">BUNDLE2026</span>
-            <span class="cta-opt-d">All 4 courses for &pound;44 until Monday 11 January 2027, then &pound;56</span>
-            <button class="btn btn-primary" id="btn-cta-bundle">Get the full bundle</button>
-          </div>
-        </div>
-        <div class="expiry">The bundle is £44 with code BUNDLE2026 until Monday 11 January 2027. From 12 January the price is £56.</div>
-      </div>
-
-      <div class="restart"><button id="btn-restart">Start again</button></div>
-    </div>`;
-}
-
-function attachHandlers(){
-  if (state.screen === 'intro'){
-    document.getElementById('in-name').addEventListener('input', e => state.name = e.target.value);
-    document.getElementById('in-year').addEventListener('change', e => state.yearGroup = e.target.value);
-    document.getElementById('btn-start').addEventListener('click', () => {
-      if (!document.getElementById('in-name').value.trim()){
-        document.getElementById('intro-err').textContent = 'Enter a first name to personalise the report.';
-        return;
-      }
-      state.screen = 'section0'; render();
-    });
-  } else if (state.screen.startsWith('section')){
-    const sIdx = parseInt(state.screen.replace('section',''),10);
-    document.querySelectorAll('.q input').forEach(inp => {
-      inp.addEventListener('input', e => { state.answers[e.target.dataset.qi] = e.target.value; });
-    });
-    const back = document.getElementById('btn-back');
-    if (back) back.addEventListener('click', () => { state.screen = 'section'+(sIdx-1); render(); });
-    document.getElementById('btn-next').addEventListener('click', () => {
-      state.screen = sIdx < 3 ? 'section'+(sIdx+1) : 'gate'; render();
-    });
-  } else if (state.screen === 'gate'){
-    document.getElementById('btn-unlock').addEventListener('click', () => {
-      const val = document.getElementById('in-email').value.trim();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)){
-        document.getElementById('gate-err').textContent = 'Enter a valid email address to get the report.';
-        return;
-      }
-      state.email = val;
-      const s = scoreSummary();
-      const pct = Math.round(s.correct / s.total * 100);
-      logAttempt(s, pct);
-      state.unlocked = true; state.emailSent = EMAIL_REPORTS; state.screen = 'results'; render();
-    });
-  } else if (state.screen === 'results'){
-    document.getElementById('btn-restart').addEventListener('click', () => {
-      state = { screen:'intro', name:'', yearGroup:'5', email:'', answers:new Array(QUESTIONS.length).fill(''), unlocked:false, emailSent:false };
-      render();
-    });
-    const worst = weakestCourse(scoreSummary().byCourse);
-    document.getElementById('btn-cta-single').addEventListener('click', () => {
-      window.location.href = worst.free ? checkoutUrl(worst.productId) : checkoutUrl(worst.productId, 'READY5');
-    });
-    document.getElementById('btn-cta-bundle').addEventListener('click', () => {
-      window.location.href = checkoutUrl(BUNDLE_PRODUCT_ID, 'BUNDLE2026');
-    });
-  }
-}
-
-render();
-</script>
-</body>
-</html>
+state = freshState(); render();
+</script></body></html>
